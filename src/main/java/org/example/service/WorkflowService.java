@@ -20,9 +20,10 @@ public class WorkflowService {
         this.taskService = taskService;
     }
 
-    public String startProcess(String assignee) {
-        Map<String, Object> variables = Map.of("assignee", assignee);
-        return runtimeService.startProcessInstanceByKey("oneTaskProcess",variables).getId();
+    public String startProcess() {
+        boolean res = Math.random() > 0.5;
+        Map<String, Object> variables = Map.of("result", res);
+        return runtimeService.startProcessInstanceByKey("delegateProcess",variables).getId();
     }
 
     public List<Task> getTasks(String assignee) {

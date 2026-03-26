@@ -18,8 +18,8 @@ public class WorkflowController {
     }
 
     @PostMapping("/start-process")
-    public ResponseEntity<String> start(@RequestParam("assignee") String assignee) {
-        String id = workflowService.startProcess(assignee);
+    public ResponseEntity<String> start() {
+        String id = workflowService.startProcess();
         return ResponseEntity.ok(id);
     }
 
